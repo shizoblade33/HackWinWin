@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Prediction – Deposit</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    .console-box {
+      font-family: monospace;
+      background-color: #1a1a1a;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 20px #00ff88;
+      color: #00ff88;
+      height: 250px;
+      overflow-y: auto;
+    }
+    .loading-screen {
+      font-family: monospace;
+      background: #000;
+      color: #00ff88;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      flex-direction: column;
+      z-index: 50;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+    }
+    .hidden-screen { display: none; }
+  </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+  <div id="loading" class="loading-screen">
+    <p>Loading… Please wait while we set up your experience.</p>
+  </div>
+  <div id="mainContent" class="hidden-screen">
+    <header class="w-full bg-gray-800 p-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold text-green-400">AI Prediction WinWin</h1>
+      <nav class="space-x-4">
+        <a href="#how" class="hover:text-green-400">How it works</a>
+        <a href="#games" class="hover:text-green-400">Games</a>
+        <a href="#start" class="hover:text-green-400">Start</a>
+      </nav>
+    </header>
+    <section class="min-h-screen flex flex-col items-center justify-center px-4 text-center">
+      <h2 class="text-3xl md:text-5xl font-bold mb-6">
+        Make real money with AI game predictions
+      </h2>
+      <div class="mb-4 text-lg font-semibold text-yellow-300">
+        👋 Hello and welcome to the official service of <span class="text-green-400">Usman</span>!
+      </div>
+      <p class="max-w-xl mb-8 text-gray-300">
+       Join thousands of users earning with our smart AI on Aviator, Mines, and Penalty. 98% accuracy, real-time predictions, and instant withdrawals!
+      </p>
+      <!-- ID input for connection -->
+      <input id="userId" type="text" placeholder="Enter your WinWin ID" class="bg-gray-700 text-white p-3 rounded-md mb-4" />
+      <button id="connectButton" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-xl text-lg transition">Connect account</button>
+      <!-- Success message -->
+      <div id="connectionSuccess" class="hidden text-green-400 font-bold mt-6">
+        <p>Account ID: <span id="accountIdDisplay">1234567890</span> Successfully connected!</p>
+        <p>Status: Active | 100% prediction accuracy | AI-analyzed algorithms</p>
+        <button id="getSignalButton" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-xl text-lg transition mt-4">Get signal</button>
+      </div>
+      <!-- Error message for deposit + PROMOCODE block -->
+      <div id="errorBox" class="hidden bg-red-600 p-6 rounded-xl max-w-md mx-auto mt-6">
+        <h2 class="text-xl font-bold mb-2">⚠️ Deposit not found</h2>
+        <p class="mb-4">It looks like your balance is empty. Please make a deposit of <strong>₦3,000 and above</strong> to unlock access to the signals and start earning. </p>
+        <a href="https://track.cpalink.co/click?pid=12287&offer_id=1188" target="_blank" id="depositButton" class="inline-block bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-2 px-4 rounded-lg transition">
+          Deposit now on WinWin
+        </a>
+        <!-- Código promocional -->
+        <div class="mt-6 bg-red-800 text-white p-4 rounded-lg font-bold text-center">
+          <div class="mb-1 text-lg">Your promo code: <span class="bg-black p-1 rounded text-green-400">AFR77</span></div>
+          <div>Remember to sign up <span class="underline">solo</span> use this code to access all features!</div>
+        </div>
+      </div>
+    </section>
+    <!-- Ganadores del día -->
+    <section class="bg-gray-800 py-12 px-6 text-center">
+<h3 class="text-2xl font-bold text-green-400 mb-6">Winners of the day (NGN)</h3>
+      <div class="grid md:grid-cols-2 gap-4 text-left max-w-4xl mx-auto text-sm text-green-300">
+        <p>👤 Usuario: 1218473422 – 275.328 NGN</p>
+        <p>👤 Usuario: 9912384741 – 221.900 NGN</p>
+        <p>👤 Usuario: 3099234822 – 184.120 NGN</p>
+        <p>👤 Usuario: 1187339121 – 150.000 NGN</p>
+        <p>👤 Usuario: 4412900113 – 132.850 NGN</p>
+        <p>👤 Usuario: 8283721091 – 128.440 NGN</p>
+        <p>👤 Usuario: 7751937742 – 100.705 NGN</p>
+        <p>👤 Usuario: 5554921811 – 98.330 NGN</p>
+        <p>👤 Usuario: 1983238742 – 85.000 NGN</p>
+        <p>👤 Usuario: 3377749301 – 79.210 NGN</p>
+      </div>
+    </section>
+    <!-- Juegos soportados -->
+    <section id="games" class="bg-gray-800 py-12 px-6 text-center">
+      <h3 class="text-2xl font-bold text-green-400 mb-6">Supported games</h3>
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
+          <h4 class="text-xl font-bold mb-2">🎮 Aviator</h4>
+          <p class="text-gray-300">Predict when to cash out before the plane takes off. Our AI detects real-time trends.</p>
+        </div>
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
+          <h4 class="text-xl font-bold mb-2">💣 Mines</h4>
+          <p class="text-gray-300">Avoid the bombs, collect your winnings. Our system finds low-risk paths for maximum profit.</p>
+        </div>
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
+          <h4 class="text-xl font-bold mb-2">🥅 Penalty</h4>
+          <p class="text-gray-300">Knows where to shoot or kick. Beat the goalkeeper with data-driven predictions.</p>
+        </div>
+      </div>
+    </section>
+    <!-- Cómo funciona -->
+    <section id="how" class="bg-gray-900 py-12 px-6 text-center">
+      <h3 class="text-2xl font-bold text-green-400 mb-6">How it works</h3>
+      <div class="max-w-3xl mx-auto space-y-4 text-gray-300">
+        <p>📡 Our AI analyzes live data and game history 24/7.</p>
+        <p>💡 Identifies patterns that enable consistent earnings.</p>
+        <p>📲 Receive reliable real-time signals directly on your device.</p>
+      </div>
+    </section>
+    <section class="bg-black py-12 px-6 text-center">
+      <h3 class="text-xl font-bold text-green-400 mb-4">[ Console – Monitoring Log ]</h3>
+      <div class="console-box max-w-3xl mx-auto text-left" id="console">
+        <p>\[INFO] Prediction service active ✅</p>
+      </div>
+    </section>
+    <footer class="text-center text-gray-500 text-sm py-6">
+      © 2025 AI Prediction. Not affiliated with WinWin. Use responsibly.
+    </footer>
+  </div>
+  <script>
+    setTimeout(() => {
+      document.getElementById("loading").classList.add("hidden-screen");
+      document.getElementById("mainContent").classList.remove("hidden-screen");
+    }, 3000);
+
+    document.getElementById("connectButton").addEventListener("click", () => {
+      const userId = document.getElementById("userId").value;
+      if (userId) {
+        document.getElementById("accountIdDisplay").innerText = userId;
+        document.getElementById("connectionSuccess").classList.remove("hidden");
+        document.getElementById("errorBox").classList.add("hidden");
+      }
+    });
+
+    document.getElementById("getSignalButton").addEventListener("click", () => {
+      document.getElementById("errorBox").classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
